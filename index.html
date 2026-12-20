@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منشئ السيرة الذاتية الفوري | Instant CV Builder</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f0f2f5;margin:0;padding:0;color:#222}
+.navbar{background:#fff;padding:15px 25px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
+.navbar h1{margin:0;font-size:1.25rem;color:#1e293b}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{padding:10px 16px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.92rem;transition:.15s}
+.btn-lang{background:#e2e8f0;color:#1e293b}
+.btn-print{background:#2563eb;color:#fff;box-shadow:0 3px 0 #1d4ed8}
+.btn-print:active{transform:translateY(2px);box-shadow:none}
+.btn-clear{background:#fee2e2;color:#dc2626}
+.color-picker{display:flex;gap:6px;align-items:center}
+.color-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.main-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;max-width:1250px;margin:25px auto;padding:0 20px}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr}}
+.editor-panel{background:#fff;padding:24px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.section-title{font-size:1.1rem;color:#2563eb;border-bottom:2px solid #f1f5f9;padding-bottom:8px;margin:20px 0 14px 0}
+.section-title:first-child{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.form-grid{grid-template-columns:1fr}}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;font-size:.85rem;font-weight:700;color:#475569;margin-bottom:5px}
+.input-group input,.input-group textarea{width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.95rem;outline:none;transition:.15s}
+.input-group input:focus,.input-group textarea:focus{border-color:#2563eb}
+.input-group textarea{resize:vertical;min-height:75px}
+.preview-wrapper{display:flex;justify-content:center;align-items:flex-start}
+.cv-paper{background:#fff;width:100%;max-width:794px;min-height:1050px;padding:45px 50px;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:8px;--theme:#2563eb}
+.cv-header{border-bottom:3px solid var(--theme);padding-bottom:20px;margin-bottom:25px}
+.cv-name{font-size:2.1rem;font-weight:800;color:#0f172a;margin:0 0 6px 0}
+.cv-role{font-size:1.2rem;font-weight:700;color:var(--theme);margin:0 0 14px 0}
+.cv-contact{display:flex;flex-wrap:wrap;gap:15px;font-size:.9rem;color:#475569}
+.cv-section{margin-bottom:24px}
+.cv-sec-head{font-size:1.15rem;font-weight:800;color:var(--theme);text-transform:uppercase;letter-spacing:.5px;border-bottom:1.5px solid #e2e8f0;padding-bottom:6px;margin-bottom:12px}
+.cv-text{font-size:.98rem;line-height:1.65;color:#334155;white-space:pre-line;margin:0}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{background:#f1f5f9;color:#1e293b;padding:6px 12px;border-radius:6px;font-size:.9rem;font-weight:600;border-right:3px solid var(--theme)}
+.cv-paper[dir="ltr"] .skill-tag{border-right:none;border-left:3px solid var(--theme)}
+@media print{
+body{background:#fff}
+.navbar,.editor-panel{display:none!important}
+.main-layout{display:block;margin:0;padding:0;max-width:100%}
+.preview-wrapper{display:block}
+.cv-paper{box-shadow:none;padding:20px 30px;min-height:auto;max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="navbar">
+<h1>📄 منشئ السيرة الذاتية الفوري</h1>
+<div class="controls">
+<div class="color-picker">
+<div class="color-dot" style="background:#2563eb" onclick="setTheme('#2563eb')"></div>
+<div class="color-dot" style="background:#0f172a" onclick="setTheme('#0f172a')"></div>
+<div class="color-dot" style="background:#059669" onclick="setTheme('#059669')"></div>
+<div class="color-dot" style="background:#7c3aed" onclick="setTheme('#7c3aed')"></div>
+</div>
+<button class="btn btn-lang" id="lang-btn" onclick="toggleLang()">English CV 🌐</button>
+<button class="btn btn-clear" onclick="clearData()">مسح البيانات 🗑️</button>
+<button class="btn btn-print" onclick="window.print()">حفظ كـ PDF / طباعة 🖨️</button>
+</div>
+</div>
+
+<div class="main-layout">
+<div class="editor-panel">
+<h3 class="section-title">1. المعلومات الشخصية</h3>
+<div class="form-grid">
+<div class="input-group"><label>الاسم الكامل</label><input type="text" id="in-name" placeholder="مثال: كاظم العلي" oninput="updateCV()"></div>
+<div class="input-group"><label>المسمى الوظيفي</label><input type="text" id="in-role" placeholder="مثال: مطور واجهات أمامية" oninput="updateCV()"></div>
+<div class="input-group"><label>رقم الجوال</label><input type="text" id="in-phone" placeholder="05XXXXXXXX" oninput="updateCV()"></div>
+<div class="input-group"><label>البريد الإلكتروني</label><input type="email" id="in-email" placeholder="name@example.com" oninput="updateCV()"></div>
+</div>
+<div class="input-group"><label>المدينة / الدولة</label><input type="text" id="in-loc" placeholder="مثال: المنطقة الشرقية، السعودية" oninput="updateCV()"></div>
+
+<h3 class="section-title">2. النبذة التعريفية (Summary)</h3>
+<div class="input-group"><textarea id="in-summary" placeholder="اكتب سطرين عن خبراتك وأهدافك المهنية..." oninput="updateCV()"></textarea></div>
+
+<h3 class="section-title">3. الخبرات العملية (Experience)</h3>
+<div class="input-group"><textarea id="in-exp" placeholder="مثال:&#10;• مطور ويب - شركة التقنية (2024 - الآن)&#10;تطوير مواقع وتطبيقات تفاعلية سريعة." oninput="updateCV()"></textarea></div>
+
+<h3 class="section-title">4. التعليم والشهادات (Education)</h3>
+<div class="input-group"><textarea id="in-edu" placeholder="مثال:&#10;• بكالوريوس علوم الحاسب - جامعة الملك فهد (2023)" oninput="updateCV()"></textarea></div>
+
+<h3 class="section-title">5. المهارات (افصل بينها بفاصلة)</h3>
+<div class="input-group"><input type="text" id="in-skills" placeholder="مثال: HTML, CSS, JavaScript, العمل الجماعي, إدارة المشاريع" oninput="updateCV()"></div>
+</div>
+
+<div class="preview-wrapper">
+<div class="cv-paper" id="cv-paper" dir="rtl">
+<div class="cv-header">
+<h2 class="cv-name" id="out-name">اسمك الكامل هنا</h2>
+<div class="cv-role" id="out-role">المسمى الوظيفي</div>
+<div class="cv-contact">
+<span id="out-phone">📱 05XXXXXXXX</span>
+<span id="out-email">✉️ email@example.com</span>
+<span id="out-loc">📍 المملكة العربية السعودية</span>
+</div>
+</div>
+<div class="cv-section">
+<div class="cv-sec-head" id="lbl-summary">النبذة التعريفية</div>
+<p class="cv-text" id="out-summary">هنا تظهر نبذتك المهنية المختصرة التي تبرز نقاط قوتك وخبراتك لأصحاب العمل.</p>
+</div>
+<div class="cv-section">
+<div class="cv-sec-head" id="lbl-exp">الخبرات العملية</div>
+<p class="cv-text" id="out-exp">• اكتب خبراتك الوظيفية أو مشاريعك هنا...</p>
+</div>
+<div class="cv-section">
+<div class="cv-sec-head" id="lbl-edu">التعليم والمؤهلات</div>
+<p class="cv-text" id="out-edu">• اكتب درجتك العلمية أو الدورات التدريبية هنا...</p>
+</div>
+<div class="cv-section">
+<div class="cv-sec-head" id="lbl-skills">المهارات</div>
+<div class="skills-wrap" id="out-skills"><span class="skill-tag">التواصل الفعال</span><span class="skill-tag">إدارة الوقت</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+let isEn=false;
+const fields=['name','role','phone','email','loc','summary','exp','edu','skills'];
+function setTheme(c){document.getElementById('cv-paper').style.setProperty('--theme',c);localStorage.setItem('cv_theme',c)}
+function toggleLang(){
+isEn=!isEn;
+const p=document.getElementById('cv-paper');
+p.dir=isEn?'ltr':'rtl';
+document.getElementById('lang-btn').innerText=isEn?'سيرة عربية 🌐':'English CV 🌐';
+document.getElementById('lbl-summary').innerText=isEn?'Professional Summary':'النبذة التعريفية';
+document.getElementById('lbl-exp').innerText=isEn?'Work Experience':'الخبرات العملية';
+document.getElementById('lbl-edu').innerText=isEn?'Education & Certifications':'التعليم والمؤهلات';
+document.getElementById('lbl-skills').innerText=isEn?'Skills':'المهارات';
+updateCV();
+}
+function updateCV(){
+const data={};
+fields.forEach(f=>{
+const val=document.getElementById('in-'+f).value.trim();
+data[f]=val;
+if(f==='skills'){
+const wrap=document.getElementById('out-skills');wrap.innerHTML='';
+const list=val?val.split(/[,،]/).map(s=>s.trim()).filter(Boolean):(isEn?['Communication','Teamwork']:['التواصل الفعال','إدارة الوقت']);
+list.forEach(s=>{const sp=document.createElement('span');sp.className='skill-tag';sp.innerText=s;wrap.appendChild(sp)});
+}else if(f==='phone'){
+document.getElementById('out-phone').innerText='📱 '+(val||'05XXXXXXXX');
+}else if(f==='email'){
+document.getElementById('out-email').innerText='✉️ '+(val||'email@example.com');
+}else if(f==='loc'){
+document.getElementById('out-loc').innerText='📍 '+(val||(isEn?'Saudi Arabia':'المملكة العربية السعودية'));
+}else if(f==='name'){
+document.getElementById('out-name').innerText=val||(isEn?'Your Full Name':'اسمك الكامل هنا');
+}else if(f==='role'){
+document.getElementById('out-role').innerText=val||(isEn?'Job Title':'المسمى الوظيفي');
+}else if(f==='summary'){
+document.getElementById('out-summary').innerText=val||(isEn?'A brief summary highlighting your skills and career goals.':'هنا تظهر نبذتك المهنية المختصرة التي تبرز نقاط قوتك وخبراتك لأصحاب العمل.');
+}else if(f==='exp'){
+document.getElementById('out-exp').innerText=val||(isEn?'• Add your work experience or key projects here...':'• اكتب خبراتك الوظيفية أو مشاريعك هنا...');
+}else if(f==='edu'){
+document.getElementById('out-edu').innerText=val||(isEn?'• Add your degree or certifications here...':'• اكتب درجتك العلمية أو الدورات التدريبية هنا...');
+}
+});
+localStorage.setItem('cv_data',JSON.stringify(data));
+}
+function clearData(){
+if(confirm('هل تريد مسح جميع البيانات المدخلة؟')){
+localStorage.removeItem('cv_data');
+fields.forEach(f=>document.getElementById('in-'+f).value='');
+updateCV();
+}
+}
