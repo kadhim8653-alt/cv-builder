@@ -3,172 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منشئ السيرة الذاتية الفوري | Instant CV Builder</title>
+<title>استوديو السيرة الذاتية | تصاميم احترافية</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#f0f2f5;margin:0;padding:0;color:#222}
-.navbar{background:#fff;padding:15px 25px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
-.navbar h1{margin:0;font-size:1.25rem;color:#1e293b}
-.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{padding:10px 16px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.92rem;transition:.15s}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f6f9;margin:0;padding:0;color:#1e293b}
+.navbar{background:#fff;padding:14px 24px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
+.navbar h1{margin:0;font-size:1.25rem;color:#0f172a;display:flex;align-items:center;gap:8px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{padding:9px 15px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem;transition:.15s}
+.btn-gallery{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .btn-lang{background:#e2e8f0;color:#1e293b}
+.btn-demo{background:#fef3c7;color:#b45309}
 .btn-print{background:#2563eb;color:#fff;box-shadow:0 3px 0 #1d4ed8}
 .btn-print:active{transform:translateY(2px);box-shadow:none}
 .btn-clear{background:#fee2e2;color:#dc2626}
-.color-picker{display:flex;gap:6px;align-items:center}
-.color-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
-.main-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;max-width:1250px;margin:25px auto;padding:0 20px}
-@media(max-width:900px){.main-layout{grid-template-columns:1fr}}
-.editor-panel{background:#fff;padding:24px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
-.section-title{font-size:1.1rem;color:#2563eb;border-bottom:2px solid #f1f5f9;padding-bottom:8px;margin:20px 0 14px 0}
+
+/* صفحة معرض التصاميم */
+.gallery-section{max-width:1200px;margin:35px auto;padding:0 20px}
+.gallery-header{text-align:center;margin-bottom:35px}
+.gallery-header h2{font-size:2rem;color:#0f172a;margin:0 0 10px 0}
+.gallery-header p{color:#64748b;font-size:1.05rem;margin:0}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.tpl-card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.05);border:2px solid transparent;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.tpl-card:hover{transform:translateY(-6px);border-color:#2563eb;box-shadow:0 12px 28px rgba(37,99,235,.15)}
+.tpl-thumb{height:230px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:15px;overflow:hidden;position:relative;padding:14px;display:flex;flex-direction:column}
+.tpl-card h3{margin:0 0 6px 0;font-size:1.15rem;color:#0f172a}
+.tpl-card p{margin:0 0 15px 0;font-size:.88rem;color:#64748b;line-height:1.5;flex-grow:1}
+.tpl-btn{width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer}
+
+/* مصغرات التصاميم في المعرض */
+.mini-bar{height:8px;border-radius:4px;background:#cbd5e1;margin-bottom:6px}
+.mini-line{height:5px;border-radius:3px;background:#e2e8f0;margin-bottom:5px}
+
+/* شاشة المحرر والمعاينة */
+.main-layout{display:none;grid-template-columns:1fr 1.15fr;gap:24px;max-width:1320px;margin:22px auto;padding:0 18px}
+@media(max-width:950px){.main-layout{grid-template-columns:1fr}}
+.editor-panel{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);max-height:85vh;overflow-y:auto}
+@media(max-width:950px){.editor-panel{max-height:none}}
+.section-title{font-size:1.05rem;color:#2563eb;border-bottom:2px solid #f1f5f9;padding-bottom:7px;margin:20px 0 12px 0}
 .section-title:first-child{margin-top:0}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:500px){.form-grid{grid-template-columns:1fr}}
-.input-group{margin-bottom:12px}
-.input-group label{display:block;font-size:.85rem;font-weight:700;color:#475569;margin-bottom:5px}
-.input-group input,.input-group textarea{width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.95rem;outline:none;transition:.15s}
-.input-group input:focus,.input-group textarea:focus{border-color:#2563eb}
-.input-group textarea{resize:vertical;min-height:75px}
+.input-group{margin-bottom:10px}
+.input-group label{display:block;font-size:.83rem;font-weight:700;color:#475569;margin-bottom:4px}
+.input-group input,.input-group textarea{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.92rem;outline:none}
+.input-group textarea{resize:vertical;min-height:70px}
 .preview-wrapper{display:flex;justify-content:center;align-items:flex-start}
-.cv-paper{background:#fff;width:100%;max-width:794px;min-height:1050px;padding:45px 50px;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:8px;--theme:#2563eb}
-.cv-header{border-bottom:3px solid var(--theme);padding-bottom:20px;margin-bottom:25px}
-.cv-name{font-size:2.1rem;font-weight:800;color:#0f172a;margin:0 0 6px 0}
-.cv-role{font-size:1.2rem;font-weight:700;color:var(--theme);margin:0 0 14px 0}
-.cv-contact{display:flex;flex-wrap:wrap;gap:15px;font-size:.9rem;color:#475569}
-.cv-section{margin-bottom:24px}
-.cv-sec-head{font-size:1.15rem;font-weight:800;color:var(--theme);text-transform:uppercase;letter-spacing:.5px;border-bottom:1.5px solid #e2e8f0;padding-bottom:6px;margin-bottom:12px}
-.cv-text{font-size:.98rem;line-height:1.65;color:#334155;white-space:pre-line;margin:0}
-.skills-wrap{display:flex;flex-wrap:wrap;gap:8px}
-.skill-tag{background:#f1f5f9;color:#1e293b;padding:6px 12px;border-radius:6px;font-size:.9rem;font-weight:600;border-right:3px solid var(--theme)}
-.cv-paper[dir="ltr"] .skill-tag{border-right:none;border-left:3px solid var(--theme)}
+.cv-paper{background:#fff;width:100%;max-width:794px;min-height:1080px;box-shadow:0 10px 30px rgba(0,0,0,.1);border-radius:6px;overflow:hidden}
+.cv-photo{object-fit:cover;display:none}
+.cv-text{font-size:.95rem;line-height:1.65;white-space:pre-line;margin:0}
+
+/* 1. التصميم التنفيذي الفاخر */
+.design-executive .ex-top{background:#0f172a;color:#fff;padding:40px 45px;display:flex;align-items:center;gap:22px;border-bottom:5px solid #d97706}
+.design-executive .cv-photo{width:95px;height:95px;border-radius:50%;border:3px solid #d97706}
+.design-executive .cv-name{font-size:2rem;font-weight:800;margin:0 0 5px 0}
+.design-executive .cv-role{font-size:1.15rem;color:#fbbf24;font-weight:700;margin:0 0 12px 0}
+.design-executive .cv-contact{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:#cbd5e1}
+.design-executive .ex-body{padding:38px 45px}
+.design-executive .sec-head{font-size:1.1rem;font-weight:800;color:#0f172a;border-right:4px solid #d97706;padding-right:10px;margin:22px 0 10px 0}
+.design-executive[dir="ltr"] .sec-head{border-right:none;border-left:4px solid #d97706;padding-right:0;padding-left:10px}
+.design-executive .tag{display:inline-block;background:#fef3c7;color:#92400e;padding:5px 12px;border-radius:6px;font-size:.88rem;font-weight:700;margin:3px}
+
+/* 2. التصميم العصري بعمود جانبي */
+.design-modern{display:grid;grid-template-columns:255px 1fr;min-height:1080px}
+.design-modern .side{background:#1e3a8a;color:#fff;padding:35px 22px}
+.design-modern .main{padding:40px 35px}
+.design-modern .cv-photo{width:110px;height:110px;border-radius:50%;border:3px solid #93c5fd;margin:0 auto 18px auto}
+.design-modern .cv-name{font-size:1.9rem;font-weight:800;color:#1e3a8a;margin:0 0 4px 0}
+.design-modern .cv-role{font-size:1.1rem;font-weight:700;color:#3b82f6;margin:0 0 22px 0;padding-bottom:14px;border-bottom:2px solid #eff6ff}
+.design-modern .side-head{font-size:1rem;font-weight:800;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:5px;margin:20px 0 10px 0;color:#93c5fd}
+.design-modern .side-item{font-size:.86rem;margin-bottom:8px;word-break:break-word}
+.design-modern .tag{display:inline-block;background:rgba(255,255,255,.15);color:#fff;padding:4px 10px;border-radius:6px;font-size:.84rem;margin:3px}
+.design-modern .sec-head{font-size:1.1rem;font-weight:800;color:#1e3a8a;border-bottom:1.5px solid #dbeafe;padding-bottom:5px;margin:20px 0 10px 0}
+
+/* 3. التصميم الإبداعي المشرق */
+.design-creative .cr-top{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;padding:40px 45px;border-radius:0 0 35px 35px;display:flex;align-items:center;gap:22px}
+.design-creative .cv-photo{width:95px;height:95px;border-radius:22px;border:3px solid #fff}
+.design-creative .cv-name{font-size:2rem;font-weight:800;margin:0 0 5px 0}
+.design-creative .cv-role{font-size:1.15rem;font-weight:600;opacity:.95;margin:0 0 12px 0}
+.design-creative .cv-contact{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem}
+.design-creative .cr-body{padding:35px 45px}
+.design-creative .sec-head{font-size:1.1rem;font-weight:800;color:#7c3aed;background:#f3e8ff;display:inline-block;padding:5px 14px;border-radius:20px;margin:18px 0 10px 0}
+.design-creative .tag{display:inline-block;background:#fce7f3;color:#be185d;padding:5px 13px;border-radius:20px;font-size:.88rem;font-weight:700;margin:3px}
+
+/* 4. التصميم التقني الزمردي */
+.design-tech{border-top:10px solid #059669;padding:42px 48px}
+.design-tech .tc-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #a7f3d0;padding-bottom:20px;margin-bottom:22px}
+.design-tech .cv-photo{width:90px;height:90px;border-radius:16px;border:2px solid #059669}
+.design-tech .cv-name{font-size:2rem;font-weight:800;color:#064e3b;margin:0 0 4px 0}
+.design-tech .cv-role{font-size:1.1rem;font-weight:700;color:#059669;margin:0 0 10px 0}
+.design-tech .cv-contact{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:#047857}
+.design-tech .sec-head{font-size:1.1rem;font-weight:800;color:#059669;margin:20px 0 8px 0;display:flex;align-items:center;gap:8px}
+.design-tech .sec-head::before{content:"▪";font-size:1.3rem}
+.design-tech .tag{display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;padding:4px 11px;border-radius:6px;font-size:.88rem;font-weight:700;margin:3px}
+
+/* 5. التصميم الكلاسيكي الرسمي */
+.design-classic{padding:45px 50px}
+.design-classic .cl-top{text-align:center;border-bottom:2px solid #1e293b;padding-bottom:18px;margin-bottom:22px}
+.design-classic .cv-photo{width:90px;height:90px;border-radius:50%;margin:0 auto 10px auto;border:2px solid #1e293b}
+.design-classic .cv-name{font-size:2rem;font-weight:800;color:#0f172a;margin:0 0 4px 0}
+.design-classic .cv-role{font-size:1.1rem;font-weight:600;color:#475569;margin:0 0 10px 0}
+.design-classic .cv-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;font-size:.88rem;color:#334155}
+.design-classic .sec-head{font-size:1.1rem;font-weight:800;color:#0f172a;border-bottom:1px solid #94a3b8;padding-bottom:4px;margin:20px 0 10px 0}
+.design-classic .tag{display:inline-block;background:#f1f5f9;color:#0f172a;padding:4px 12px;border-radius:4px;font-size:.88rem;font-weight:600;margin:3px}
+
 @media print{
-body{background:#fff}
-.navbar,.editor-panel{display:none!important}
-.main-layout{display:block;margin:0;padding:0;max-width:100%}
+body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.navbar,.editor-panel,.gallery-section{display:none!important}
+.main-layout{display:block!important;margin:0;padding:0;max-width:100%}
 .preview-wrapper{display:block}
-.cv-paper{box-shadow:none;padding:20px 30px;min-height:auto;max-width:100%}
+.cv-paper{box-shadow:none;min-height:100vh;max-width:100%;border-radius:0}
 }
 </style>
 </head>
 <body>
+
 <div class="navbar">
-<h1>📄 منشئ السيرة الذاتية الفوري</h1>
-<div class="controls">
-<div class="color-picker">
-<div class="color-dot" style="background:#2563eb" onclick="setTheme('#2563eb')"></div>
-<div class="color-dot" style="background:#0f172a" onclick="setTheme('#0f172a')"></div>
-<div class="color-dot" style="background:#059669" onclick="setTheme('#059669')"></div>
-<div class="color-dot" style="background:#7c3aed" onclick="setTheme('#7c3aed')"></div>
-</div>
-<button class="btn btn-lang" id="lang-btn" onclick="toggleLang()">English CV 🌐</button>
-<button class="btn btn-clear" onclick="clearData()">مسح البيانات 🗑️</button>
-<button class="btn btn-print" onclick="window.print()">حفظ كـ PDF / طباعة 🖨️</button>
+<h1>✨ استوديو السيرة الذاتية</h1>
+<div class="controls" id="editor-controls" style="display:none">
+<button class="btn btn-gallery" onclick="showGallery()">🎨 تغيير التصميم</button>
+<button class="btn btn-demo" onclick="fillDemo()">تعبئة مثال ✨</button>
+<button class="btn btn-lang" id="lang-btn" onclick="toggleLang()">English 🌐</button>
+<button class="btn btn-clear" onclick="clearData()">مسح 🗑️</button>
+<button class="btn btn-print" onclick="window.print()">حفظ PDF 🖨️</button>
 </div>
 </div>
 
-<div class="main-layout">
-<div class="editor-panel">
-<h3 class="section-title">1. المعلومات الشخصية</h3>
-<div class="form-grid">
-<div class="input-group"><label>الاسم الكامل</label><input type="text" id="in-name" placeholder="مثال: كاظم العلي" oninput="updateCV()"></div>
-<div class="input-group"><label>المسمى الوظيفي</label><input type="text" id="in-role" placeholder="مثال: مطور واجهات أمامية" oninput="updateCV()"></div>
-<div class="input-group"><label>رقم الجوال</label><input type="text" id="in-phone" placeholder="05XXXXXXXX" oninput="updateCV()"></div>
-<div class="input-group"><label>البريد الإلكتروني</label><input type="email" id="in-email" placeholder="name@example.com" oninput="updateCV()"></div>
+<!-- صفحة معرض التصاميم -->
+<div class="gallery-section" id="gallery-view">
+<div class="gallery-header">
+<h2>اختر التصميم الذي يناسب طموحك 🎨</h2>
+<p>5 قوالب احترافية مصممة بعناية — اختر تصميمك المفضل وابدأ بتعبئة بياناتك فوراً</p>
 </div>
-<div class="input-group"><label>المدينة / الدولة</label><input type="text" id="in-loc" placeholder="مثال: المنطقة الشرقية، السعودية" oninput="updateCV()"></div>
+<div class="templates-grid">
+<!-- بطاقة 1 -->
 
-<h3 class="section-title">2. النبذة التعريفية (Summary)</h3>
-<div class="input-group"><textarea id="in-summary" placeholder="اكتب سطرين عن خبراتك وأهدافك المهنية..." oninput="updateCV()"></textarea></div>
-
-<h3 class="section-title">3. الخبرات العملية (Experience)</h3>
-<div class="input-group"><textarea id="in-exp" placeholder="مثال:&#10;• مطور ويب - شركة التقنية (2024 - الآن)&#10;تطوير مواقع وتطبيقات تفاعلية سريعة." oninput="updateCV()"></textarea></div>
-
-<h3 class="section-title">4. التعليم والشهادات (Education)</h3>
-<div class="input-group"><textarea id="in-edu" placeholder="مثال:&#10;• بكالوريوس علوم الحاسب - جامعة الملك فهد (2023)" oninput="updateCV()"></textarea></div>
-
-<h3 class="section-title">5. المهارات (افصل بينها بفاصلة)</h3>
-<div class="input-group"><input type="text" id="in-skills" placeholder="مثال: HTML, CSS, JavaScript, العمل الجماعي, إدارة المشاريع" oninput="updateCV()"></div>
-</div>
-
-<div class="preview-wrapper">
-<div class="cv-paper" id="cv-paper" dir="rtl">
-<div class="cv-header">
-<h2 class="cv-name" id="out-name">اسمك الكامل هنا</h2>
-<div class="cv-role" id="out-role">المسمى الوظيفي</div>
-<div class="cv-contact">
-<span id="out-phone">📱 05XXXXXXXX</span>
-<span id="out-email">✉️ email@example.com</span>
-<span id="out-loc">📍 المملكة العربية السعودية</span>
-</div>
-</div>
-<div class="cv-section">
-<div class="cv-sec-head" id="lbl-summary">النبذة التعريفية</div>
-<p class="cv-text" id="out-summary">هنا تظهر نبذتك المهنية المختصرة التي تبرز نقاط قوتك وخبراتك لأصحاب العمل.</p>
-</div>
-<div class="cv-section">
-<div class="cv-sec-head" id="lbl-exp">الخبرات العملية</div>
-<p class="cv-text" id="out-exp">• اكتب خبراتك الوظيفية أو مشاريعك هنا...</p>
-</div>
-<div class="cv-section">
-<div class="cv-sec-head" id="lbl-edu">التعليم والمؤهلات</div>
-<p class="cv-text" id="out-edu">• اكتب درجتك العلمية أو الدورات التدريبية هنا...</p>
-</div>
-<div class="cv-section">
-<div class="cv-sec-head" id="lbl-skills">المهارات</div>
-<div class="skills-wrap" id="out-skills"><span class="skill-tag">التواصل الفعال</span><span class="skill-tag">إدارة الوقت</span></div>
-</div>
-</div>
-</div>
-</div>
-
-<script>
-let isEn=false;
-const fields=['name','role','phone','email','loc','summary','exp','edu','skills'];
-function setTheme(c){document.getElementById('cv-paper').style.setProperty('--theme',c);localStorage.setItem('cv_theme',c)}
-function toggleLang(){
-isEn=!isEn;
-const p=document.getElementById('cv-paper');
-p.dir=isEn?'ltr':'rtl';
-document.getElementById('lang-btn').innerText=isEn?'سيرة عربية 🌐':'English CV 🌐';
-document.getElementById('lbl-summary').innerText=isEn?'Professional Summary':'النبذة التعريفية';
-document.getElementById('lbl-exp').innerText=isEn?'Work Experience':'الخبرات العملية';
-document.getElementById('lbl-edu').innerText=isEn?'Education & Certifications':'التعليم والمؤهلات';
-document.getElementById('lbl-skills').innerText=isEn?'Skills':'المهارات';
-updateCV();
-}
-function updateCV(){
-const data={};
-fields.forEach(f=>{
-const val=document.getElementById('in-'+f).value.trim();
-data[f]=val;
-if(f==='skills'){
-const wrap=document.getElementById('out-skills');wrap.innerHTML='';
-const list=val?val.split(/[,،]/).map(s=>s.trim()).filter(Boolean):(isEn?['Communication','Teamwork']:['التواصل الفعال','إدارة الوقت']);
-list.forEach(s=>{const sp=document.createElement('span');sp.className='skill-tag';sp.innerText=s;wrap.appendChild(sp)});
-}else if(f==='phone'){
-document.getElementById('out-phone').innerText='📱 '+(val||'05XXXXXXXX');
-}else if(f==='email'){
-document.getElementById('out-email').innerText='✉️ '+(val||'email@example.com');
-}else if(f==='loc'){
-document.getElementById('out-loc').innerText='📍 '+(val||(isEn?'Saudi Arabia':'المملكة العربية السعودية'));
-}else if(f==='name'){
-document.getElementById('out-name').innerText=val||(isEn?'Your Full Name':'اسمك الكامل هنا');
-}else if(f==='role'){
-document.getElementById('out-role').innerText=val||(isEn?'Job Title':'المسمى الوظيفي');
-}else if(f==='summary'){
-document.getElementById('out-summary').innerText=val||(isEn?'A brief summary highlighting your skills and career goals.':'هنا تظهر نبذتك المهنية المختصرة التي تبرز نقاط قوتك وخبراتك لأصحاب العمل.');
-}else if(f==='exp'){
-document.getElementById('out-exp').innerText=val||(isEn?'• Add your work experience or key projects here...':'• اكتب خبراتك الوظيفية أو مشاريعك هنا...');
-}else if(f==='edu'){
-document.getElementById('out-edu').innerText=val||(isEn?'• Add your degree or certifications here...':'• اكتب درجتك العلمية أو الدورات التدريبية هنا...');
-}
-});
-localStorage.setItem('cv_data',JSON.stringify(data));
-}
-function clearData(){
-if(confirm('هل تريد مسح جميع البيانات المدخلة؟')){
-localStorage.removeItem('cv_data');
-fields.forEach(f=>document.getElementById('in-'+f).value='');
-updateCV();
-}
-}
